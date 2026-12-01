@@ -1,28 +1,8 @@
 from math import prod
 
-from . import read_input
+from examples.example01 import EXAMPLE
 
-EXAMPLE = """57
-57
-55
-57
-76
-78
-57
-45
-43
-78
-43
-76
-43
-78
-57
-45
-57
-76
-43
-43
-76"""
+from . import read_input
 
 
 def count_items(seq: str) -> dict[int, int]:
@@ -30,7 +10,7 @@ def count_items(seq: str) -> dict[int, int]:
     return {val: id_list.count(val) for val in id_list}
 
 
-def most_common_ids(id_count: dict[int, int], top_k: int) -> list[int]:
+def most_common_ids(id_count: dict[int, int], top_k: int) -> list[tuple[int, int]]:
     return sorted(id_count.items(), key=lambda x: x[1], reverse=True)[
         min(0, top_k) : top_k if top_k > 0 else None
     ]
