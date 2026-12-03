@@ -33,10 +33,6 @@ def count_squares(tree_map: set[tuple[int, int]]) -> int:
     return square_count
 
 
-def rotate_vector(v_x: int, v_y: int) -> tuple[int, int]:
-    return (-v_y, v_x)
-
-
 def count_rot_squares(tree_map: set[tuple[int, int]]) -> int:
     square_count = 0
     for tree in tree_map:
