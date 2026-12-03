@@ -36,7 +36,9 @@ def count_squares(tree_map: set[tuple[int, int]]) -> int:
 def count_rot_squares(tree_map: set[tuple[int, int]]) -> int:
     square_count = 0
     for tree in tree_map:
-        for opp_corner in [opp for opp in tree_map if opp != tree]:
+        for opp_corner in [
+            opp for opp in tree_map if opp[0] - tree[0] >= 0 and opp[1] - tree[1] > 0
+        ]:
             x_diff = opp_corner[0] - tree[0]
             y_diff = opp_corner[1] - tree[1]
             diff_sum = x_diff + y_diff
@@ -48,7 +50,7 @@ def count_rot_squares(tree_map: set[tuple[int, int]]) -> int:
                 }
                 if oth_corners.issubset(tree_map):
                     square_count += 1
-    return square_count // 4
+    return square_count
 
 
 def parse_and_count(tree_map: str) -> int:
