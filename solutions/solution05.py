@@ -57,11 +57,14 @@ def check_all_buttons(
     buttons = parse_buttons(button_str)
     all_states = {0}
     for _ in range(max_presses):
+        old_len = len(all_states)
         all_states = set(
             chain.from_iterable([run_button_list(val, buttons) for val in all_states])
         )
         if limit is not None:
             all_states.intersection_update(range(limit))
+        if len(all_states) == old_len:
+            return sum(all_states)
     return sum(all_states)
 
 
