@@ -143,7 +143,6 @@ def simplify_answer(key_row: dict[str, int], key_val: str) -> tuple[int, int]:
     )
 
 
-# print(transpose_matrix(build_sparse_matrix(EXAMPLE)))
 assert simplify_answer(
     reduce_key_row(build_sparse_matrix(EXAMPLE), "SHOVEL"), "SHOVEL"
 ) == (10185, 13797)
