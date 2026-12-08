@@ -11,12 +11,9 @@ def find_char(spot: int, pattern: str) -> str:
     cur_spot = spot
     while cur_spot >= len(pattern):
         cur_spot = calc_char(cur_spot, len(pattern))
-    # print(cur_spot)
     return pattern[cur_spot]
 
 
-# for spot in range(30):
-#    print(spot, find_char(spot, "abcde"))
 assert (
     "".join([find_char(spot, "abcde") for spot in range(60 - 1, 60 - 1 + 8)])
     == "dceacbed"
